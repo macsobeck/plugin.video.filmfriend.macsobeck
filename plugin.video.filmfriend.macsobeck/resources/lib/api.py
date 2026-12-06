@@ -9,6 +9,7 @@ from resources.lib.auth import LoginExpired
 
 TENANT_GROUP_API_BASE = "https://api.tenant-group.frontend.vod.filmwerte.de/v7"
 TENANT_API_BASE = "https://api.tenant.frontend.vod.filmwerte.de/v18"
+CATALOGUE_PAGE_SIZE = 500
 
 _FACET_NAMES = {
     "Categories": "Category",
@@ -195,6 +196,37 @@ class FilmfriendApi:
             f"{TENANT_API_BASE}/{tenant}/search"
             f"{translate_legacy_search_params(params)}",
         )
+
+    def search_page(self, params):
+        """Return one catalogue page and the query for the next page, if any."""
+        filters = urllib.parse.parse_qsl((params or "").lstrip("?"))
+        try:
+            offset = max(0, int(dict(filters).get("skip", "0")))
+        except ValueError:
+            offset = 0
+        filters = [
+            (key, value) for key, value in filters
+            if key not in ("skip", "take", "totalCount")
+        ]
+        filters.extend((("take", CATALOGUE_PAGE_SIZE), ("totalCount", "true")))
+
+        def page_query(skip):
+            return "?" + urllib.parse.urlencode([*filters, ("skip", skip)])
+
+        response = self.search(page_query(offset))
+        items = response.get("results") if isinstance(response, dict) else None
+        if not isinstance(items, list) or not items:
+            return response, None
+
+        next_offset = offset + len(items)
+        total = response.get("totalCount")
+        if type(total) is int and total >= 0:
+            has_next = next_offset < total
+        else:
+            # Some catalogue responses omit the count. Only offer a
+            # continuation if the server returned a full page.
+            has_next = len(items) >= CATALOGUE_PAGE_SIZE
+        return response, page_query(next_offset) if has_next else None
 
     def genres(self, tenant=None):
         tenant = tenant or self._settings.get("tenant")

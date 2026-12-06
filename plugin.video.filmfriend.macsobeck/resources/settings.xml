@@ -158,17 +158,6 @@
 							<allowempty>true</allowempty>
 						</constraints>
 					</setting>
-					<setting type="string" label="30056" id="legacy_addon_migrated">
-						<level>3</level>
-						<default/>
-						<visible>false</visible>
-						<control type="edit" format="string">
-							<heading>30056</heading>
-						</control>
-						<constraints>
-							<allowempty>true</allowempty>
-						</constraints>
-					</setting>
 				</group>
 		</category>
 	</section>

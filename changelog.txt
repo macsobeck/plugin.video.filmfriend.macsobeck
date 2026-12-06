@@ -1,3 +1,10 @@
+v1.4.6
+- [fix] Browse beyond the first 500 movies with **Next page** (German: **Nächste Seite**), keeping the same filters and sort order.
+- [packaging] Build a Kodi installer ZIP with one explicit add-on folder and verify that the archive and internal version match before publishing.
+- [packaging] Include the GPL-2.0-only license in the add-on and use an original opaque icon and JPEG fanart.
+- [compatibility] Require InputStream Adaptive 21.5.0 or newer for Widevine on Kodi 21 Omega.
+- [privacy] Switching from the former add-on requires a fresh sign-in; upgrading this fork keeps its existing settings and session.
+
 v1.4.5
 - [fix] Use Filmfriend's authenticated playback URI endpoint as the authoritative availability check.
 - [fix] Report GeoBlocked media as a geographic restriction without refreshing or invalidating valid tokens.

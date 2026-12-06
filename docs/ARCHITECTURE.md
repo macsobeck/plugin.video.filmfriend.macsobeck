@@ -15,7 +15,8 @@ not create an update or maintenance relationship with the former repository.
 
 The add-on is a small router/parser design:
 
-1. `default.py` subclasses the bundled `libmediathek4` compatibility layer. It
+1. `default.py` calls the entry point in `resources/lib/plugin.py`. The plugin
+   subclasses the bundled `libmediathek4` compatibility layer. It
    maps Kodi query-string modes to menu, search, listing, and playback methods.
 2. `resources/lib/jsonparser.py` combines Filmfriend HTTP calls, access-token
    refresh, response parsing, Kodi notifications, and creation of the media
@@ -165,6 +166,11 @@ catalogue. Their failures now produce a generic API error and never trigger a
 token refresh or “Login expired.” Watchlist, details, playback URI, and license
 operations remain authenticated and retain the single refresh-and-retry rule.
 
+The Movies view requests the total match count and offers a continuation after
+each batch of up to 500 results. The continuation keeps the original filters
+and sort order and advances by the number of results returned by Filmfriend.
+New, popular, and text-search lists retain their existing limits.
+
 ## 5. Why “Login expired” recurred, and the fixes
 
 1.3.0 only refreshed when its local, unverified JWT-expiry parser considered
@@ -246,8 +252,8 @@ support the device architecture.
 - `inputstream.adaptive.manifest_type` is deprecated in Kodi 21 and removed in
   Kodi 22. It is retained for early Omega compatibility. A Kodi 22 port should
   remove it and adopt the Kodi 22 `inputstream.adaptive.drm` JSON property.
-- The declared minimum InputStream Adaptive version is historical. Omega ships
-  a matching 21.x binary; installing an old binary manually is unsupported.
+- InputStream Adaptive 21.5.0 is the minimum for the required `drm_legacy`
+  property. Use an Omega-compatible build from the Kodi or LibreELEC repository.
 - The bundled `libmediathek4` copy uses older `ListItem.setInfo` and deprecated
   `addStreamInfo` conventions. They still work on Omega but should be migrated
   to `InfoTagVideo` in a separate UI/metadata change.
@@ -280,12 +286,11 @@ Version 1.4.0 changes the active add-on ID to
 repository updates are matched by add-on ID, so a repository release for the
 former `plugin.video.filmfriend.de` cannot update or replace this fork.
 
-On its first start, while the former add-on remains installed, the Kodi adapter
-copies non-empty library, provider, token, and language settings into empty
-settings of the new fork. Passwords are not copied or persisted. The migration
-logs only the number of copied settings and the public source add-on ID, never
-setting values. After successful migration and playback verification, the
-former add-on can be disabled or uninstalled.
+Versions 1.4.0–1.4.5 could copy settings and tokens from the former add-on at
+startup. The current source no longer accesses that add-on. Users switching
+from it sign in separately. Updates of this fork leave its own saved settings
+and tokens in place, and the same-profile authentication schema migration is
+unchanged.
 
 Filmfriend API v17/v18 no longer returns `providerKind=OpenId` for Stuttgart's
 external provider. It returns `preferIntegratedAuthentication=true` instead.
@@ -293,6 +298,30 @@ Version 1.4.1 normalizes both forms to the existing integrated external OpenID
 flow while retaining the delegated and IP provider fallbacks. Unknown
 non-integrated external flows remain rejected rather than sending credentials
 to an unimplemented endpoint.
+
+## Kodi release checks
+
+Run these checks from the repository root before a release. The second command
+uses Team Kodi’s `kodi-addon-checker` package:
+
+```sh
+python3 -m unittest discover -s tests -v
+kodi-addon-checker --branch omega plugin.video.filmfriend.macsobeck
+```
+
+Then test the built ZIP on Kodi 21 Omega/LibreELEC with InputStream Adaptive
+21.5.0 or newer and Widevine configured:
+
+1. In a clean profile, sign in with a valid library account and play a title
+   available in your region. Check that audio and video both work.
+2. Restart Kodi, and after the access token naturally expires, play an
+   available title again. Check for successful token refresh without a login
+   prompt. Share only redacted event names and status codes if reporting a failure.
+3. Upgrade an already signed-in installation of this fork and verify that it
+   remains signed in. If the former add-on is also present, a fresh install of
+   this fork must still require its own separate login.
+
+The checker and unit tests cannot verify live login or Widevine playback.
 
 ## 9. Compatibility references
 

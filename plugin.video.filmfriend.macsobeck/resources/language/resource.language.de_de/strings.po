@@ -239,6 +239,10 @@ msgctxt "#30607"
 msgid "Playback blocked for network location"
 msgstr "Filmfriend hat die Wiedergabe für den aktuellen Netzwerkstandort gesperrt. Eine erneute Anmeldung behebt dies nicht. Bitte VPN oder Proxy deaktivieren und erneut versuchen oder Filmfriend beziehungsweise Ihre Bibliothek kontaktieren."
 
+msgctxt "#30608"
+msgid "Next page"
+msgstr "Nächste Seite"
+
 ### translations below are imported from "script.module.libmediathek4" that's currently broken
 msgctxt "#32000"
 msgid "This month"

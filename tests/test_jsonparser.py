@@ -4,6 +4,7 @@ import sys
 import types
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "plugin.video.filmfriend.macsobeck"))
@@ -60,6 +61,36 @@ from resources.lib.jsonparser import parseResponse  # noqa: E402
 
 
 class JsonParserEdgeCaseTests(unittest.TestCase):
+    def test_movies_view_appends_a_clickable_continuation_until_last_page(self):
+        page1 = {"results": [{"kind": "Movie", "movie": {
+            "id": "early-film", "title": "First film", "artworkUris": [],
+        }}]}
+        page2 = {"results": [{"kind": "Movie", "movie": {
+            "id": "later-film", "title": "Z title", "artworkUris": [],
+        }}]}
+        query = "?kinds=Video&videoKinds=Movie&skip=500"
+        api = Mock()
+        api.search_page.side_effect = [(page1, query), (page2, None)]
+        api.search.return_value = page1
+
+        with patch.object(jsonparser, "_api", api):
+            page = jsonparser.parseSearch("?skip=0", "movies")
+            movie, link = page["items"]
+            self.assertEqual("early-film", movie["params"]["video"])
+            self.assertEqual("dir", link["type"])
+            self.assertEqual(30608, link["metadata"]["name"])
+            self.assertEqual({
+                "mode": "listSearch", "content": "movies", "params": query,
+            }, link["params"])
+            last_page = jsonparser.parseSearch(query, "movies")
+            self.assertEqual(["later-film"], [
+                item["params"]["video"] for item in last_page["items"]
+            ])
+
+            new_films = jsonparser.parseSearch("?take=20", "videos")
+            self.assertEqual(1, len(new_films["items"]))
+            api.search.assert_called_once_with("?take=20")
+
     def test_non_active_metadata_still_probes_authoritative_uri(self):
         class Api:
             def __init__(self):

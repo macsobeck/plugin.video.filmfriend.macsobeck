@@ -31,9 +31,34 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_OUTPUT"
 
       - name: create addon ZIP
+        env:
+          ADDON_ID: plugin.video.filmfriend.macsobeck
+          ADDON_VERSION: ${{ steps.version.outputs.VERSION }}
         run: |
-          cp LICENSE.txt LICENSE-NOTICE.md README.md changelog.txt plugin.video.filmfriend.macsobeck/
-          zip -D -r plugin.video.filmfriend.macsobeck-${{ steps.version.outputs.VERSION }}.zip plugin.video.filmfriend.macsobeck -x '*/__pycache__/*' '*.pyc'
+          cp LICENSE-NOTICE.md README.md README.de.md changelog.txt "$ADDON_ID/"
+          package="$ADDON_ID-$ADDON_VERSION.zip"
+          # Keep the explicit add-on directory entry for Kodi's ZIP installer.
+          zip -X -r "$package" "$ADDON_ID" -x '*/__pycache__/' '*/__pycache__/*' '*.pyc' '*/.DS_Store'
+          python3 - "$package" "$ADDON_ID" "$ADDON_VERSION" <<'PY'
+          import sys
+          from xml.etree import ElementTree
+          from zipfile import ZipFile
+
+          package, addon_id, version = sys.argv[1:]
+          root = addon_id + "/"
+          with ZipFile(package) as archive:
+              if not archive.getinfo(root).is_dir():
+                  raise SystemExit("Missing add-on root directory")
+              if any(not name.startswith(root) for name in archive.namelist()):
+                  raise SystemExit("Unexpected entry outside the add-on root directory")
+              manifest = ElementTree.fromstring(archive.read(root + "addon.xml"))
+              if (manifest.get("id"), manifest.get("version")) != (addon_id, version):
+                  raise SystemExit("Add-on ID or version does not match the ZIP")
+              for file in ("default.py", "LICENSE.txt", "changelog.txt"):
+                  archive.getinfo(root + file)
+              if archive.testzip() is not None:
+                  raise SystemExit("ZIP integrity check failed")
+          PY
 
       - name: get changes in version
         id: changelog

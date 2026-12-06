@@ -3,6 +3,7 @@
 import sys
 import unittest
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -159,6 +160,67 @@ class ApiTests(unittest.TestCase):
         self.assertIn("kinds=Series", query)
         self.assertIn("categoryIds=category", query)
         self.assertIn("genreIds=genre", query)
+
+    def test_movie_pages_keep_filters_and_advance_to_the_last_batch(self):
+        batches = [list(range(500)), list(range(500, 1000)), [1000]]
+        session = Session([
+            Response(200, {"results": batch, "totalCount": 1001})
+            for batch in batches
+        ])
+        authentication = Authentication()
+        api = FilmfriendApi(
+            session, authentication, FakeSettings({"tenant": "tenant"}))
+        query = ("?facets=Genres&facets=Categories&kinds=Video&videoKinds=Movie"
+                 "&categories=main&orderBy=EnglishOrder&sortDirection=Ascending"
+                 "&skip=0&take=500")
+
+        for expected in batches:
+            response, query = api.search_page(query)
+            self.assertEqual(expected, response["results"])
+        self.assertIsNone(query)
+        self.assertEqual([], authentication.calls)
+        for (_, url, kwargs), offset in zip(session.calls, (0, 500, 1000)):
+            self.assertEqual({
+                "facets": ["Genre", "Category"],
+                "kinds": ["Movie"],
+                "categoryIds": ["main"],
+                "orderBy": ["Title"],
+                "sortDirection": ["Ascending"],
+                "skip": [str(offset)],
+                "take": ["500"],
+                "totalCount": ["true"],
+            }, parse_qs(urlsplit(url).query))
+            self.assertNotIn("Authorization", kwargs["headers"])
+
+    def test_movie_pages_advance_by_received_count_not_requested_size(self):
+        session = Session([Response(200, {
+            "results": [1, 2, 3], "totalCount": 20,
+        })])
+        api = FilmfriendApi(session, Authentication(), FakeSettings())
+
+        _, query = api.search_page("?skip=10")
+
+        self.assertEqual(["13"], parse_qs(query.lstrip("?"))["skip"])
+
+    def test_movie_pages_without_total_stop_after_short_batch(self):
+        session = Session([
+            Response(200, {"results": list(range(500)), "totalCount": None}),
+            Response(200, {"results": [500]}),
+        ])
+        api = FilmfriendApi(session, Authentication(), FakeSettings())
+
+        _, query = api.search_page("?skip=0")
+        self.assertIsNotNone(query)
+        _, query = api.search_page(query)
+        self.assertIsNone(query)
+
+    def test_empty_page_has_no_continuation_even_with_a_stale_total(self):
+        session = Session([Response(200, {"results": [], "totalCount": 999})])
+        api = FilmfriendApi(session, Authentication(), FakeSettings())
+
+        _, query = api.search_page("?skip=500")
+
+        self.assertIsNone(query)
 
 
 if __name__ == "__main__":

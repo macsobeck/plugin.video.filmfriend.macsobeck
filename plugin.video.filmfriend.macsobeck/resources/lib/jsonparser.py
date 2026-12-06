@@ -124,19 +124,37 @@ def parseWatchList(params,content='videos'):
 	return parseResponse(j,content)
 
 def parseSearch(params,content='videos'):
+	next_params = None
 	try:
-		j = _api.search(params)
+		if content == 'movies':
+			j, next_params = _api.search_page(params)
+		else:
+			j = _api.search(params)
 	except (ApiError, AuthenticationError) as error:
 		_handleApiError(error)
 		return _emptyPage(content)
-	return parseResponse(j,content)
+	page = parseResponse(j, content)
+	if next_params is not None:
+		page['items'].append({
+			'type': 'dir',
+			'metadata': {'name': lm4utils.getTranslation(30608)},
+			'params': {
+				'mode': 'listSearch',
+				'content': content,
+				'params': next_params,
+			},
+		})
+	return page
 
 def parseResponse(responseJson, content='videos'):
 	res = _emptyPage(content)
-	if responseJson is None or 'results' not in responseJson:
+	if not isinstance(responseJson, dict):
+		return res
+	items = responseJson.get('results')
+	if not isinstance(items, list):
 		return res
 
-	for item in responseJson['results']:
+	for item in items:
 		if 'result' in item:
 			result = item['result']
 		else:

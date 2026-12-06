@@ -43,10 +43,10 @@ then start a new login from the add-on settings.
 
 ## Move from another Filmfriend add-on
 
-If you use `plugin.video.filmfriend.de`, install this add-on alongside it and
-start the new add-on once. This allows existing settings and tokens to be
-migrated. Verify login and playback before disabling or removing the former
-add-on.
+If you use `plugin.video.filmfriend.de`, you can install this add-on alongside it.
+Use **Login** to sign in separately; the fork does not read the former add-on’s
+settings or tokens. Updates of this fork keep its own existing sign-in.
+Verify playback before disabling or removing the former add-on.
 
 The new add-on has its own ID, `plugin.video.filmfriend.macsobeck`, and is
 updated separately.

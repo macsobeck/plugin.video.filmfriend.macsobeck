@@ -2,6 +2,18 @@
 
 [English](README.md) | Deutsch
 
+> **Neu in 1.4.6**
+>
+> - **Vollständiger Filmkatalog.** Über **Nächste Seite** erreichen Sie auch
+>   die Titel nach den ersten 500.
+> - **Aktualisiertes Kodi-Paket.** Die ZIP-Datei enthält neue Grafiken und den
+>   vollständigen GPL-Lizenztext. Für Widevine ist InputStream Adaptive
+>   ab Version 21.5.0 erforderlich.
+> - **Getrennte Anmeldung.** Beim Update dieses Forks bleibt Ihre Anmeldung
+>   erhalten. Beim Wechsel vom früheren Add-on melden Sie sich einmal neu an.
+>
+> Einzelheiten stehen im [Changelog](changelog.txt).
+
 Mit **Filmfriend auf Kodi** können Sie Filme und Serien teilnehmender
 öffentlicher Bibliotheken ansehen. Dieses unabhängige Filmfriend-Kodi-Add-on
 wird von macsobeck für Kodi 21 Omega und LibreELEC gepflegt. Es unterstützt
@@ -19,7 +31,7 @@ Widevine-Wiedergabe und aktuelle Anmeldeverfahren einschließlich der
 
 - Filmfriend-Filme und -Serien direkt in Kodi ansehen
 - Unterstützt Kodi 21 Omega, LibreELEC und Python 3
-- Widevine-Wiedergabe über InputStream Adaptive
+- Widevine-Wiedergabe über InputStream Adaptive ab Version 21.5.0
 - Englische und deutsche Benutzeroberfläche
 - Teilnehmende Bibliotheken in Deutschland, Österreich, der Schweiz,
   Liechtenstein, Belgien, Luxemburg und Frankreich
@@ -46,10 +58,11 @@ aktualisieren.
 
 ## Von einem anderen Filmfriend-Add-on wechseln
 
-Installieren Sie dieses Add-on neben dem vorhandenen
-`plugin.video.filmfriend.de`-Add-on und starten Sie es einmal. Dadurch können
-vorhandene Einstellungen und Token übernommen werden. Prüfen Sie Anmeldung und
-Wiedergabe, bevor Sie das frühere Add-on deaktivieren oder entfernen.
+Sie können `plugin.video.filmfriend.de` installiert lassen, während Sie diesen
+Fork ausprobieren. Melden Sie sich über **Anmelden** in den Einstellungen dieses
+Add-ons separat an. Der Fork liest keine Einstellungen oder Token des früheren
+Add-ons. Bei einem Update dieses Forks bleibt seine eigene Anmeldung erhalten.
+Prüfen Sie die Wiedergabe, bevor Sie das frühere Add-on entfernen.
 
 ## Hilfe bei Anmeldung und Wiedergabe
 
@@ -92,3 +105,6 @@ Tests können ohne Kodi ausgeführt werden:
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+Die [Kodi-Prüfliste](docs/ARCHITECTURE.md#kodi-release-checks) beschreibt die
+Paketprüfung und die Tests am Gerät (Englisch).

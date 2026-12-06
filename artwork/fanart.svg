@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <!-- SPDX-License-Identifier: GPL-2.0-only -->
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#101c29"/>
+      <stop offset="1" stop-color="#233e52"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#background)"/>
+  <g fill="none" stroke="#355367" stroke-width="2">
+    <circle cx="1480" cy="540" r="248"/>
+    <circle cx="1480" cy="540" r="305"/>
+    <circle cx="1480" cy="540" r="362"/>
+  </g>
+  <g transform="translate(1224 284)">
+    <rect x="112" y="106" width="288" height="300" rx="68" fill="#29485d"/>
+    <path d="M174 176Q174 160 190 160H322Q338 160 338 176V354L256 315L174 354Z" fill="#62d8bd"/>
+    <path d="M229 208Q229 203 234 206L293 243Q298 246 293 249L234 286Q229 289 229 284Z" fill="#142535"/>
+  </g>
+</svg>
