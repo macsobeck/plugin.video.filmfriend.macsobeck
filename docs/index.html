@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install the Filmfriend Kodi Add-on – Kodi 21 &amp; LibreELEC</title>
+  <meta name="description" content="Install Filmfriend on Kodi 21 Omega and LibreELEC, sign in through your public library, configure Widevine, and stream films and series.">
+  <link rel="canonical" href="https://macsobeck.github.io/plugin.video.filmfriend.macsobeck/">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172a23;
+      background: #f4f4ef;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, main, footer { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; border-bottom: 1px solid #d5dad3; }
+    .brand { display: inline-flex; gap: 9px; align-items: center; font-weight: 750; letter-spacing: .04em; }
+    .brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #387c5b; }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: .92rem; }
+    a { color: #245c42; text-underline-offset: .2em; }
+    a:hover { color: #163f2d; }
+    a:focus-visible { outline: 2px solid #387c5b; outline-offset: 4px; }
+    .hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); align-items: center; gap: 48px; padding-block: 70px 58px; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.06; letter-spacing: -.055em; margin: 0 0 20px; }
+    h2 { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 18px; letter-spacing: -.025em; }
+    p { margin: 0 0 18px; }
+    .lead { font-size: 1.13rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button { display: inline-block; padding: 12px 18px; border: 1px solid #295c43; border-radius: 6px; font-weight: 650; text-decoration: none; }
+    .primary { color: #fff; background: #214f39; }
+    .primary:hover { color: white; background: #163f2d; }
+    .secondary { background: #fafbf7; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid #c9d1c6; border-radius: 8px; box-shadow: 0 14px 36px #172a2317; }
+    figcaption { color: #56645c; font-size: .85rem; margin-top: 12px; }
+    .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; padding: 36px 0; border-top: 1px solid #d5dad3; }
+    ul { padding-left: 1.2em; margin: 0; }
+    li { margin-bottom: 8px; }
+    .english { padding: 36px 0; border-top: 1px solid #d5dad3; max-width: 760px; }
+    footer { border-top: 1px solid #d5dad3; padding-block: 24px 40px; font-size: .9rem; color: #56645c; }
+    @media (max-width: 800px) {
+      header { align-items: flex-start; }
+      nav { gap: 12px; justify-content: flex-end; }
+      .hero, .details { grid-template-columns: 1fr; gap: 28px; }
+      .hero { padding-block: 45px 36px; }
+    }
+    .filmfriend-artwork { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #142534; border-radius: 8px; border: 1px solid #263d4a; box-shadow: 0 14px 36px #172a2317; }
+    .filmfriend-artwork img { width: min(56%, 290px); border: 0; border-radius: 0; box-shadow: none; }
+    ol { padding-left: 1.25em; margin: 0; }
+    .additional { padding-block: 36px; border-top: 1px solid #d5dad3; }
+    .additional h3 { margin: 20px 0 8px; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">FILMFRIEND KODI ADD-ON</span>
+    <nav aria-label="Project">
+      <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck">GitHub</a>
+      <a href="#deutsch" lang="de">Deutsch</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Filmfriend for Kodi</h1>
+        <p class="lead">Watch films and series from participating public libraries directly in Kodi 21 Omega and LibreELEC.</p>
+        <p>This independent open-source add-on is maintained by macsobeck and supports Widevine playback and current library authentication, including Stuttgart Public Library. A valid library account is required.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/releases/latest">Download latest release</a>
+          <a class="button secondary" href="#installation">Installation guide</a>
+        </div>
+      </div>
+      <figure>
+        <div class="filmfriend-artwork"><img src="images/filmfriend-icon.png" alt="Filmfriend Kodi add-on icon with a turquoise playback and bookmark symbol"></div>
+        <figcaption>Filmfriend Kodi add-on artwork.</figcaption>
+      </figure>
+    </section>
+    <section class="details" aria-label="Installation and compatibility">
+      <div id="installation">
+        <h2>Install the Filmfriend Kodi add-on</h2>
+        <ol>
+          <li>Download the current ZIP from <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/releases/latest">GitHub Releases</a>.</li>
+          <li>In Kodi, open <strong>Add-ons → Install from zip file</strong> and select the downloaded ZIP.</li>
+          <li>Make sure Widevine CDM is configured, for example via <strong>InputStream Helper</strong>.</li>
+          <li>Open the add-on settings, select <strong>Login</strong>, choose your library and sign in.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Supported systems and libraries</h2>
+        <ul>
+          <li>Kodi 21 Omega, LibreELEC and Python 3.</li>
+          <li>Widevine playback with InputStream Adaptive 21.5.0 or newer.</li>
+          <li>English and German interface.</li>
+          <li>Participating libraries in Germany, Austria, Switzerland, Liechtenstein, Belgium, Luxembourg and France.</li>
+        </ul>
+        <p>Filmfriend access requires a valid account with a participating public library. This is an independent community project and is not affiliated with Filmfriend.</p>
+      </div>
+    </section>
+    <section class="details" aria-label="Login and migration">
+      <div>
+        <h2>Stuttgart Public Library support</h2>
+        <p>This fork is maintained to address changes in the library authentication process. If login fails or expires, install the <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/releases/latest">latest release</a> and sign in again via the add-on settings.</p>
+        <p>If playback fails, check InputStream Adaptive and Widevine CDM. For further help, <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/issues">report an issue on GitHub</a>.</p>
+      </div>
+      <div>
+        <h2>Move from another Filmfriend add-on</h2>
+        <p>You can keep <code>plugin.video.filmfriend.de</code> installed while trying this fork. Sign in separately using <strong>Login</strong>. The fork does not import the previous add-on's settings or tokens, and its own sign-in persists across updates.</p>
+        <p>Verify playback before removing the former add-on. The new ID is <code>plugin.video.filmfriend.macsobeck</code>.</p>
+      </div>
+    </section>
+    <section class="additional" aria-label="Frequently asked questions">
+      <h2>Frequently asked questions</h2>
+      <h3>Does Filmfriend work with Kodi 21 Omega and LibreELEC?</h3>
+      <p>Yes. Widevine CDM must be set up for protected video playback through InputStream Adaptive.</p>
+      <h3>Do I need a library card?</h3>
+      <p>Yes, you need valid access to a participating public library. Ask your library about availability and conditions.</p>
+      <h3>Is this an official Filmfriend add-on?</h3>
+      <p>This is an independent, open-source community project. See the <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/blob/main/README.md">English documentation</a> for further information.</p>
+    </section>
+    <section class="english" id="deutsch" lang="de">
+      <h2>Filmfriend auf Kodi 21 Omega und LibreELEC</h2>
+      <p>Das unabhängige Filmfriend-Kodi-Add-on ermöglicht den Zugriff auf Filme und Serien teilnehmender öffentlicher Bibliotheken. Für die Wiedergabe werden Widevine und InputStream Adaptive ab Version 21.5.0 benötigt.</p>
+      <p>Zur Installation die aktuelle ZIP in Kodi über „Add-ons → Aus ZIP-Datei installieren“ auswählen und sich anschließend in den Add-on-Einstellungen bei der Bibliothek anmelden.</p>
+      <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/blob/main/README.de.md">Deutsche Dokumentation</a> · <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/releases/latest">Download</a>
+    </section>
+  </main>
+  <footer>Open Source · GPL-2.0-only · <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck">GitHub repository by macsobeck</a></footer>
+</body>
+</html>
