@@ -2,6 +2,8 @@
 
 [English](README.md) | Deutsch
 
+**[Filmfriend Kodi Add-on – Projektwebsite](https://macsobeck.github.io/plugin.video.filmfriend.macsobeck/)**
+
 > **Neu in 1.4.6**
 >
 > - **Vollständiger Filmkatalog.** Über **Nächste Seite** erreichen Sie auch
