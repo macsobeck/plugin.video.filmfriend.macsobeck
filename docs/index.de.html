@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="f1wmptzXTuBlXYtSg7bzVvOZ9Prlm4-f-XIuYalwwj4" />
+  <title>Filmfriend-Kodi-Add-on installieren – Kodi 21 &amp; LibreELEC</title>
+  <meta name="description" content="Filmfriend auf Kodi 21 Omega und LibreELEC installieren, bei der öffentlichen Bibliothek anmelden, Widevine einrichten und Filme und Serien ansehen.">
+  <link rel="canonical" href="https://macsobeck.github.io/plugin.video.filmfriend.macsobeck/index.de.html">
+  <link rel="alternate" hreflang="en" href="https://macsobeck.github.io/plugin.video.filmfriend.macsobeck/">
+  <link rel="alternate" hreflang="de" href="https://macsobeck.github.io/plugin.video.filmfriend.macsobeck/index.de.html">
+  <link rel="alternate" hreflang="x-default" href="https://macsobeck.github.io/plugin.video.filmfriend.macsobeck/">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <span class="brand">FILMFRIEND KODI ADD-ON</span>
+    <nav aria-label="Projekt">
+      <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck">GitHub</a>
+      <span class="language-switch" role="group" aria-label="Sprache">
+        <a href="./" hreflang="en" lang="en">English</a>
+        <span aria-hidden="true">|</span>
+        <span lang="de" aria-current="page">Deutsch</span>
+      </span>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Filmfriend für Kodi</h1>
+        <p class="lead">Filme und Serien teilnehmender öffentlicher Bibliotheken direkt in Kodi 21 Omega und LibreELEC ansehen.</p>
+        <p>Dieses unabhängige Open-Source-Add-on wird von macsobeck gepflegt. Es unterstützt die Widevine-Wiedergabe und das aktuelle Anmeldeverfahren der Bibliotheken, einschließlich der Stadtbibliothek Stuttgart. Ein gültiges Bibliothekskonto ist erforderlich.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/releases/latest">Neueste Version herunterladen</a>
+          <a class="button secondary" href="#installation">Installationsanleitung</a>
+        </div>
+      </div>
+      <figure>
+        <div class="filmfriend-artwork"><img src="images/filmfriend-icon.png" alt="Symbol des Filmfriend-Kodi-Add-ons mit türkisem Wiedergabe- und Lesezeichensymbol"></div>
+        <figcaption>Grafik des Filmfriend-Kodi-Add-ons.</figcaption>
+      </figure>
+    </section>
+    <section class="details" aria-label="Installation und Kompatibilität">
+      <div id="installation">
+        <h2>Filmfriend-Kodi-Add-on installieren</h2>
+        <ol>
+          <li>Laden Sie die aktuelle ZIP-Datei unter <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/releases/latest">GitHub Releases</a> herunter.</li>
+          <li>Öffnen Sie in Kodi <strong>Add-ons → Aus ZIP-Datei installieren</strong> und wählen Sie die heruntergeladene Datei aus.</li>
+          <li>Stellen Sie sicher, dass Widevine CDM eingerichtet ist, beispielsweise über <strong>InputStream Helper</strong>.</li>
+          <li>Öffnen Sie die Add-on-Einstellungen, wählen Sie <strong>Anmelden</strong>, wählen Sie Ihre Bibliothek und melden Sie sich an.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Unterstützte Systeme und Bibliotheken</h2>
+        <ul>
+          <li>Kodi 21 Omega, LibreELEC und Python 3.</li>
+          <li>Widevine-Wiedergabe mit InputStream Adaptive ab Version 21.5.0.</li>
+          <li>Deutsche und englische Benutzeroberfläche.</li>
+          <li>Teilnehmende Bibliotheken in Deutschland, Österreich, der Schweiz, Liechtenstein, Belgien, Luxemburg und Frankreich.</li>
+        </ul>
+        <p>Für Filmfriend ist ein gültiges Konto bei einer teilnehmenden öffentlichen Bibliothek erforderlich. Dies ist ein unabhängiges Gemeinschaftsprojekt ohne Verbindung zu Filmfriend.</p>
+      </div>
+    </section>
+    <section class="details" aria-label="Anmeldung und Wechsel">
+      <div>
+        <h2>Unterstützung für die Stadtbibliothek Stuttgart</h2>
+        <p>Dieser Fork wird gepflegt, um Änderungen am Anmeldeverfahren der Bibliotheken zu berücksichtigen. Falls die Anmeldung fehlschlägt oder abläuft, installieren Sie die <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/releases/latest">neueste Version</a> und melden Sie sich erneut über die Add-on-Einstellungen an.</p>
+        <p>Falls die Wiedergabe fehlschlägt, prüfen Sie InputStream Adaptive und Widevine CDM. Weitere Hilfe erhalten Sie über die <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/issues">Fehlermeldungen auf GitHub</a>.</p>
+      </div>
+      <div>
+        <h2>Von einem anderen Filmfriend-Add-on wechseln</h2>
+        <p>Sie können <code>plugin.video.filmfriend.de</code> installiert lassen, während Sie diesen Fork ausprobieren. Melden Sie sich separat über <strong>Anmelden</strong> an. Der Fork übernimmt keine Einstellungen oder Anmeldetoken des vorherigen Add-ons. Seine eigene Anmeldung bleibt bei Updates erhalten.</p>
+        <p>Prüfen Sie die Wiedergabe, bevor Sie das bisherige Add-on entfernen. Die neue Add-on-ID lautet <code>plugin.video.filmfriend.macsobeck</code>.</p>
+      </div>
+    </section>
+    <section class="additional" aria-label="Häufig gestellte Fragen">
+      <h2>Häufig gestellte Fragen</h2>
+      <h3>Funktioniert Filmfriend mit Kodi 21 Omega und LibreELEC?</h3>
+      <p>Ja. Für die geschützte Videowiedergabe über InputStream Adaptive muss Widevine CDM eingerichtet sein.</p>
+      <h3>Benötige ich einen Bibliotheksausweis?</h3>
+      <p>Ja, Sie benötigen einen gültigen Zugang bei einer teilnehmenden öffentlichen Bibliothek. Fragen Sie Ihre Bibliothek nach Verfügbarkeit und Bedingungen.</p>
+      <h3>Ist dies ein offizielles Filmfriend-Add-on?</h3>
+      <p>Dies ist ein unabhängiges Open-Source-Gemeinschaftsprojekt. Weitere Informationen finden Sie in der <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck/blob/main/README.de.md">deutschen Dokumentation</a>.</p>
+    </section>
+  </main>
+  <footer>Open Source · GPL-2.0-only · <a href="https://github.com/macsobeck/plugin.video.filmfriend.macsobeck">GitHub-Repository von macsobeck</a></footer>
+</body>
+</html>
