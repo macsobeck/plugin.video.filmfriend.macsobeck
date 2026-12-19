@@ -38,7 +38,7 @@ footer { border-top: 1px solid #d5dad3; padding-block: 24px 40px; font-size: .9r
   .hero, .details { grid-template-columns: 1fr; gap: 28px; }
   .hero { padding-block: 45px 36px; }
 }
-.filmfriend-artwork { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #142534; border-radius: 8px; border: 1px solid #263d4a; box-shadow: 0 14px 36px #172a2317; }
+.filmfriend-artwork { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #253b34; border-radius: 8px; border: 1px solid #344e43; box-shadow: 0 14px 36px #172a2317; }
 .filmfriend-artwork img { width: min(56%, 290px); border: 0; border-radius: 0; box-shadow: none; }
 ol { padding-left: 1.25em; margin: 0; }
 .additional { padding-block: 36px; border-top: 1px solid #d5dad3; }
