@@ -38,8 +38,15 @@ footer { border-top: 1px solid #d5dad3; padding-block: 24px 40px; font-size: .9r
   .hero, .details { grid-template-columns: 1fr; gap: 28px; }
   .hero { padding-block: 45px 36px; }
 }
-.filmfriend-artwork { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #253b34; border-radius: 8px; border: 1px solid #344e43; box-shadow: 0 14px 36px #172a2317; }
-.filmfriend-artwork img { width: min(56%, 290px); border: 0; border-radius: 0; box-shadow: none; }
+.filmfriend-artwork { --artwork-size: min(56%, 290px); display: grid; place-items: center; aspect-ratio: 16 / 9; background: #253b34; border-radius: 8px; overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px #253b34, 0 14px 36px #172a2317; }
+.filmfriend-artwork img { grid-area: 1 / 1; width: var(--artwork-size); border: 0; border-radius: 0; box-shadow: none; }
+.filmfriend-artwork::after {
+  content: ""; grid-area: 1 / 1; width: var(--artwork-size); aspect-ratio: 1;
+  background: #478565; mix-blend-mode: color; opacity: .2; pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 0 64%, transparent 67% 80%, #000 83% 100%),
+              linear-gradient(to right, #000 0 10%, transparent 13% 88%, #000 91% 100%);
+  mask-composite: add;
+}
 ol { padding-left: 1.25em; margin: 0; }
 .additional { padding-block: 36px; border-top: 1px solid #d5dad3; }
 .additional h3 { margin: 20px 0 8px; font-size: 1.1rem; }
